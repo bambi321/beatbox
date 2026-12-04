@@ -1,6 +1,6 @@
 # beatbox
 
-Original, royalty-free house music written as code. Give it a YouTube link to a track you like the feel of, and it composes a **new** track in that style, then renders it and draws a thumbnail ready for YouTube.
+Original, royalty-free music written as code. Give it a YouTube link to a track you like the feel of, and it works out the genre (house, techno, UK garage, dubstep, drum & bass or hip-hop), composes a **new** track in that style, then renders it and draws a thumbnail ready for YouTube.
 
 ```
 /beat https://www.youtube.com/watch?v=...
@@ -19,8 +19,8 @@ Original, royalty-free house music written as code. Give it a YouTube link to a 
 YouTube link
    │  beatbox.fetch      yt-dlp → analyse → delete the audio
    ▼
-style.json               tempo, key, swing, low-end share, brightness, drum density, energy curve
-   │  Claude              turns the numbers into a brief and composes original parts
+style.json               genre, tempo, key, swing, low-end share, brightness, drum density, energy curve
+   │  Claude              opens the genre's playbook, turns the numbers into a brief and composes original parts
    ▼
 track.py                 a script using the beatbox engine (drums, bass, chords, melody, fx, mix)
    │  python track.py     every sound synthesised from scratch, then mixed and mastered
@@ -103,7 +103,7 @@ cd beatbox
 claude
 ```
 
-Then give it a YouTube link to a house track or mix whose feel you like:
+Then give it a YouTube link to a track or mix whose feel you like:
 
 ```
 /beat https://www.youtube.com/watch?v=...
@@ -160,10 +160,12 @@ docs/engine.md   engine reference for writing tracks
 examples/demo/   a demo track script, and the layout new tracks follow
 tracks/<name>/   one folder per track, named after its title (git-ignored, stays local)
 .claude/skills/beat/SKILL.md   the /beat pipeline
+.claude/skills/beat/genres/     one playbook per genre: drums, bass, chords, arrangement, mix
 ```
 
 ## Limits
 
-- **It sounds like synthesised house, not a studio release.** Think clean, groovy, deep or piano house background music. Better samples or a real synth engine, such as SuperCollider, would be the next step up.
+- **It sounds synthesised, not like a studio release.** Think clean background music in the reference's genre. Better samples or a real synth engine, such as SuperCollider, would be the next step up.
 - **Claude can't hear the result.** Quality control is by measurement: loudness, peaks, spectrum balance against the reference, energy per 8 bars and a spectrogram. Listen before posting.
+- **Genre detection is a best guess.** It reads the drum pattern (kick on every beat, snare every 2 or 4 beats) and the tempo, and uses a genre named in the reference's title or tags when the tempo fits. Genres outside the six it knows get the nearest one. It names the genre it chose, and why, at the end of each run.
 - **Key detection can be off.** It sometimes reports the relative major or minor (F minor ↔ Ab major), which is musically the same set of notes.

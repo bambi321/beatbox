@@ -325,7 +325,7 @@ def _steps(pattern: str) -> list[str]:
     """Drum patterns are characters; note patterns are whitespace-separated tokens."""
     pattern = pattern.replace("|", " ")
     tokens = pattern.split()
-    if all(len(tok) == 1 for tok in tokens) or len(tokens) == 1:
+    if set("".join(tokens)) <= set("xXg.-") or len(tokens) == 1:
         tokens = list("".join(tokens))
     if len(tokens) % 16:
         raise ValueError(f"pattern has {len(tokens)} steps; use a multiple of 16")
@@ -340,8 +340,9 @@ def _bars(bars) -> range:
 # --- Track --------------------------------------------------------------------
 
 class Track:
-    def __init__(self, bpm: float, bars: int, key: str = "", swing: float = 0.0, seed: int = 0):
-        self.bpm, self.n_bars, self.key, self.swing = bpm, bars, key, swing
+    def __init__(self, bpm: float, bars: int, key: str = "", swing: float = 0.0, seed: int = 0,
+                 genre: str = "house"):
+        self.bpm, self.n_bars, self.key, self.swing, self.genre = bpm, bars, key, swing, genre
         self.step_s = 60 / bpm / 4
         self.rng = np.random.default_rng(seed)
         self.length = int(SR * (bars * 16 * self.step_s + 4))
@@ -487,7 +488,7 @@ class Track:
         self.automation.append((bus, bars, start_hz, end_hz))
 
     def sidechain(self, depth: float = 0.6, release: float = 0.22, exclude=("kick", "drums", "fx")):
-        """Duck every bus except `exclude` on each kick: the house pump."""
+        """Duck every bus except `exclude` on each kick: the house pump (keep it light outside house)."""
         self.duck = (depth, release, set(exclude))
 
     # render
@@ -573,7 +574,7 @@ class Track:
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav),
                         "-codec:a", "libmp3lame", "-b:a", "320k", str(mp3)], check=True)
         info = {
-            "bpm": self.bpm, "key": self.key, "bars": self.n_bars, "duration_s": round(y.shape[1] / SR, 2),
+            "bpm": self.bpm, "key": self.key, "genre": self.genre, "bars": self.n_bars, "duration_s": round(y.shape[1] / SR, 2),
             "lufs": round(float(loud), 2), "peak_db": round(float(20 * np.log10(np.abs(y).max())), 2),
             "sections": [{"name": s, "bar": b, "time_s": round(self._time(b, 0), 2)} for s, b in self.sections],
             "buses": sorted(self.buses),

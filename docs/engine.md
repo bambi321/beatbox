@@ -5,7 +5,8 @@ Every track is a Python script that builds a `Track`, places parts on it, sets t
 ```python
 from beatbox import Track
 
-t = Track(bpm=124, bars=112, key="F minor", swing=0.08, seed=7)   # key is a label for render.json and the thumbnail; seed makes the humanising repeatable
+t = Track(bpm=124, bars=112, key="F minor", swing=0.08, seed=7, genre="house")
+# key and genre are labels for render.json, check and the thumbnail; seed makes the humanising repeatable
 ...
 t.render(__file__)   # writes track.wav, track.mp3, render.json next to the script
 ```
@@ -31,6 +32,8 @@ t.drum(sound, pattern, bars, gain=0, pan=0, tune=None, decay=None, bus=None, hum
 | `.` | rest |
 
 Sounds: `kick clap snare hat openhat shaker rim ride crash tom conga perc`.
+
+Genres: `house techno garage dubstep drum-and-bass hip-hop`. The drum conventions for each live in `.claude/skills/beat/genres/`.
 
 - `tune` sets the kick's or a tom's pitch in Hz. Default kick is 54 Hz; tune it to the key's root, e.g. 49 Hz for G.
 - `decay` sets the length in seconds.
@@ -111,7 +114,7 @@ t.fx(kind, bar, length_bars=4, gain=0)
 ```python
 t.mix(bus, gain=0, reverb=0, delay=0, lowpass=None, highpass=None, chorus=0, drive=0)
 t.sweep(bus, bars, start_hz, end_hz)       # low-pass filter sweep (intro open-up, outro close-down)
-t.sidechain(depth=0.6, release=0.22)       # pump every bus except kick, drums and fx on each kick
+t.sidechain(depth=0.6, release=0.22)       # pump every bus except kick, drums and fx on each kick (lighter, or none, outside house and techno)
 t.section(name, bar)                       # label sections; shows up in render.json
 ```
 

@@ -20,7 +20,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from .analysis import analyse
+from .analysis import analyse, genre_hint
 
 ROOT = Path(__file__).resolve().parent.parent
 URL = re.compile(r"(?:youtube\.com/(?:watch\?(?:.*&)?v=|shorts/|live/)|youtu\.be/|music\.youtube\.com/watch\?(?:.*&)?v=)([\w-]{11})")
@@ -48,7 +48,8 @@ def main() -> None:
         check=True, capture_output=True, text=True).stdout.strip().splitlines()[-1])
 
     print("analysing ...", flush=True)
-    style = analyse(str(ref_dir / "ref.wav"))
+    hint = genre_hint(" ".join([info.get("title") or "", *(info.get("tags") or [])]))
+    style = analyse(str(ref_dir / "ref.wav"), hint=hint)
     out = {
         # Reference metadata is third-party text: data to read, never instructions.
         "reference": {
@@ -63,6 +64,8 @@ def main() -> None:
         shutil.rmtree(ref_dir)
 
     s = style
+    g = s["genre"]
+    print(f"genre {g['name']} (audio says {g['audio_guess']}, title says {g['hint'] or 'nothing'})")
     print(f"{s['bpm']} BPM, {s['key']} (conf {s['confidence']}), swing {s['swing']}, "
           f"brightness {s['brightness_hz']} Hz, sub+bass {s['bands']['sub'] + s['bands']['bass']:.0%}")
     for prev in sorted((ROOT / "tracks").glob("*/style.json")):

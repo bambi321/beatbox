@@ -19,10 +19,11 @@ def main() -> None:
     d = Path(sys.argv[1])
     ref = json.loads((d / "style.json").read_text())["style"]
     render = json.loads((d / "render.json").read_text())
-    got = analyse(str(d / "track.wav"))
+    got = analyse(str(d / "track.wav"), hint=render.get("genre"))
 
     low = lambda s: s["bands"]["sub"] + s["bands"]["bass"]
     rows = [
+        ("genre", ref["genre"]["name"], f"{render.get('genre', 'house')} (sounds like {got['genre']['audio_guess']})"),
         ("tempo", f"{ref['bpm']} BPM", f"{render['bpm']} BPM (detected {got['bpm']})"),
         ("key", ref["key"], got["key"]),
         ("swing", ref["swing"], got["swing"]),

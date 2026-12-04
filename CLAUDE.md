@@ -1,6 +1,6 @@
 # beatbox
 
-Original house tracks composed in Python, styled after a YouTube reference. See `README.md` for the pipeline and `docs/engine.md` for the engine API. `/beat <url>` runs the whole thing.
+Original tracks (house, techno, UK garage, dubstep, drum & bass, hip-hop) composed in Python, styled after a YouTube reference. `/beat` detects the reference's genre and follows that genre's playbook in `.claude/skills/beat/genres/`. See `README.md` for the pipeline and `docs/engine.md` for the engine API. `/beat <url>` runs the whole thing.
 
 ## Standing rules
 

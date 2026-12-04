@@ -131,16 +131,19 @@ def draw(track_dir: Path, title: str, subtitle: str, palette: str | None) -> Pat
     return out
 
 
+LABELS = {"drum-and-bass": "drum & bass", "hip-hop": "hip-hop", "garage": "uk garage"}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("track_dir", type=Path)
     ap.add_argument("--title", required=True)
-    ap.add_argument("--subtitle", help="defaults to '<bpm> BPM / <key> / original house'")
+    ap.add_argument("--subtitle", help="defaults to '<bpm> BPM / <key> / original <genre>'")
     ap.add_argument("--palette", choices=sorted(PALETTES))
     a = ap.parse_args()
     style = json.loads((a.track_dir / "style.json").read_text())["style"]
     render = json.loads((a.track_dir / "render.json").read_text())
-    sub = a.subtitle or f"{render['bpm']:g} BPM  /  {render.get('key') or style['key']}  /  original house"
+    sub = a.subtitle or f"{render['bpm']:g} BPM  /  {render.get('key') or style['key']}  /  original {LABELS.get(g := render.get('genre', 'house'), g)}"
     draw(a.track_dir, a.title, sub, a.palette)
 
 
