@@ -31,7 +31,7 @@ t.drum("ride",    "x.x.x.x.x.x.x.x.", bars=..., gain=-12)                # peak 
 
 ## Arrangement
 
-32-bar phrases: intro (32 bars, kick and hats) → build (riff filtered) → peak → break (16 bars, kick out, riff and pad alone) → peak 2 → outro (32 bars). Change the filter every 8 bars.
+About 192 bars (5:49 at 132) in 32-bar phrases: intro (32) → build (riff filtered) → peak → break (16 bars, kick out, riff and pad alone) → peak 2 → outro (32). Change the filter every 8 bars. The first and last 32 bars follow the set's transition contract (`SKILL.md` step 5): no bass, chords only in their inner halves, and an intro that differs from every other track's.
 
 ## Mix
 
@@ -39,6 +39,6 @@ t.drum("ride",    "x.x.x.x.x.x.x.x.", bars=..., gain=-12)                # peak 
 
 ## Words
 
-- YouTube descriptor: Hypnotic Techno, Dark Techno, Melodic Techno, Warehouse Techno
+- YouTube descriptor: 1 Hour Hypnotic Techno Mix, Dark Techno Mix, Warehouse Techno Mix
 - Tags start with: techno, techno mix, underground techno
-- Palettes: `neon`, `midnight`
+- Loop palettes that often fit: `original`, `night`, `ember`

@@ -27,11 +27,11 @@ Busy references add `ride`, `conga` and `perc` fills; minimal ones keep to kick,
 
 - **Kick and bass.** Tune the kick near the root (`tune=` Hz). The bassline syncopates *around* the kick: leave step 0 empty or short. Sidechain at 0.5–0.7.
 - **Chords.** Minor 7ths, 9ths and 11ths and sus chords give the deep-house colour. Stabs go on offbeats, pads hold long, and progressions run 2–4 chords.
-- **Hook.** A stab rhythm, an organ-bass riff or a rhodes or bell motif.
+- **Hook.** A stab rhythm, an organ-bass riff, or a rhodes, piano or pluck motif.
 
 ## Arrangement
 
-intro (16 bars of drums, maybe a filtered pad) → groove → break → drop → second groove → outro (16 bars thinning out). Use the energy curve to decide how many breaks.
+About 192 bars (6:12 at 124): intro (32) → groove → break → drop → second groove → outro (32). Use the energy curve to decide how many breaks. The first and last 32 bars follow the set's transition contract (`SKILL.md` step 5): no bass, chords only in their inner halves, and an intro that differs from every other track's.
 
 ## Mix
 
@@ -39,6 +39,6 @@ intro (16 bars of drums, maybe a filtered pad) → groove → break → drop →
 
 ## Words
 
-- YouTube descriptor: Deep House, Late Night House, Piano House, Melodic House
+- YouTube descriptor: 1 Hour Deep House Mix, Late Night House Mix, Melodic House Mix
 - Tags start with: house music, deep house
-- Palettes: `midnight`, `ocean`, `dusk`
+- Loop palettes that often fit: `night`, `sunset`, `ocean`, `original`

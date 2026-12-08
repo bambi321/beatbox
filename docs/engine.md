@@ -6,7 +6,7 @@ Every track is a Python script that builds a `Track`, places parts on it, sets t
 from beatbox import Track
 
 t = Track(bpm=124, bars=112, key="F minor", swing=0.08, seed=7, genre="house")
-# key and genre are labels for render.json, check and the thumbnail; seed makes the humanising repeatable
+# key and genre are labels for render.json and check; seed makes the humanising repeatable
 ...
 t.render(__file__)   # writes track.wav, track.mp3, render.json next to the script
 ```
@@ -31,7 +31,7 @@ t.drum(sound, pattern, bars, gain=0, pan=0, tune=None, decay=None, bus=None, hum
 | `g` | ghost (−9 dB) |
 | `.` | rest |
 
-Sounds: `kick clap snare hat openhat shaker rim ride crash tom conga perc`.
+Sounds: `kick clap snare hat openhat shaker rim ride crash tom conga perc`. Don't use `rim`: its pure, inharmonic ping sounds like a triangle.
 
 Genres: `house techno garage dubstep drum-and-bass hip-hop`. The drum conventions for each live in `.claude/skills/beat/genres/`.
 
@@ -81,7 +81,7 @@ t.chords(progression, bars, sound="pad", rhythm="x---------------", octave=3,
 
 Chord qualities: `"" maj m 5 6 m6 7 maj7 m7 mmaj7 9 maj9 m9 11 m11 add9 madd9 sus2 sus4 sus 7sus4 dim m7b5 aug`, e.g. `Fm9`, `Dbmaj7`, `Eb7sus4`, `C#m11`.
 
-Sounds: `pad stab rhodes piano organ bell pluck lead`.
+Sounds: `pad stab rhodes piano organ bell pluck lead`. Don't use `bell`: its inharmonic overtones sound like a triangle. `cutoff` filters `pad`, `stab`, `pluck` and `lead` only; `rhodes`, `piano` and `organ` ignore it.
 
 ```python
 t.chords(["Fm9", "Dbmaj7", "Ebsus4", "Cm7"], bars=(17, 48), sound="stab",

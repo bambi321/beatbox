@@ -18,7 +18,7 @@ Instrumental hip-hop beats: lo-fi, chillhop, boom bap and slow trap-tinged beats
 t.drum("kick",  "x......x..x.....", bars=..., tune=50)        # boom bap; vary it every 4 bars
 t.drum("snare", "....x.......x...", bars=..., gain=-2)
 t.drum("hat",   "x.x.x.x.x.x.x.x.", bars=..., gain=-7, humanize=1.5)
-t.drum("rim",   "..........x.....", bars=..., gain=-12)
+t.drum("clap",  "..........g.....", bars=..., gain=-8)   # a soft clap ghost
 ```
 
 Trap-tinged: `hat` 16ths with rolls (`"xxxxxxxxxxxxxxxx"` at −10 with `humanize=2`), the snare or clap on beat 3 only, and a long `sub` bass.
@@ -27,17 +27,17 @@ Trap-tinged: `hat` 16ths with rolls (`"xxxxxxxxxxxxxxxx"` at −10 with `humaniz
 
 - **Bass.** Follows the chord roots in octave 2, often landing with the kick. No sidechain.
 - **Chords.** Jazzy: m9, maj9, m11, 7 and 9 chords, 2–4 per loop, 1 bar each, played by `rhodes` or `piano` with a lazy rhythm (`"x-------..x-----"`).
-- **Hook.** A short rhodes, piano or bell motif over the loop, repeated with small changes.
+- **Hook.** A short rhodes, piano or organ motif over the loop, repeated with small changes.
 
 ## Arrangement
 
-Beats aren't DJ-mixed, so skip the 16-bar drum intro. 2:30–3:30 long:
+Beat tapes crossfade quickly, so sets use an **8-bar overlap**: 88 bars a track (about 4:05 at 86 BPM), with the first and last 8 bars bass-free and chords only in their inner 4 bars (`SKILL.md` step 5, with O = 8). Give each beat its own way in.
 
-- intro (4 bars): the chords alone, filtered, with `vinyl`
-- loop A (16 bars): drums in
+- intro (8 bars): no bass; vinyl and filtered drums, a conga or clap-ghost pattern, or the hook's first notes
+- loop A (16 bars): bass and full drums in
 - loop B (16 bars): the hook joins, a kick variation
 - break (4–8 bars): drums out or kick only
-- loop A' (16 bars), then an outro (4–8 bars) of the chords fading out
+- loop A' (16–24 bars), then an outro (8 bars): no bass, the chords in its first 4, the drums last
 
 ## Mix
 
@@ -45,6 +45,6 @@ Beats aren't DJ-mixed, so skip the 16-bar drum intro. 2:30–3:30 long:
 
 ## Words
 
-- YouTube descriptor: Lo-Fi Hip Hop Beat, Chill Hip Hop Instrumental, Boom Bap Beat
+- YouTube descriptor: 1 Hour Lo-Fi Hip Hop Mix, Chill Hip Hop Beats Mix, Boom Bap Beat Tape
 - Tags start with: lofi hip hop, chill beats, hip hop instrumental
-- Palettes: `dusk`, `sunset`
+- Loop palettes that often fit: `sunset`, `forest`, `night`

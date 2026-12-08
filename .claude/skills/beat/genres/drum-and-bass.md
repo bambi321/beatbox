@@ -37,18 +37,18 @@ Snare first, kick second: the snare is the loudest drum in drum & bass. Keep the
 
 - **Bass at half speed.** Long notes, one or two per bar, rooted in octave 1–2. A typical shape holds the root for most of a bar and moves to the 3rd, 5th or 7th for the last 4–6 steps. `sub` for liquid, `reese` for darker rollers (with `t.sweep("bass", ...)` to open and close it). The bass can land with the kick; it doesn't have to dodge it.
 - **Chords.** Lush and slow: 2 bars per chord (`bars_per_chord=2`), 4-chord progressions of m9, m11, maj7, maj9 and 7sus4. Pads hold; rhodes or piano play a slow rhythm like `"x-------...x----"`.
-- **Hook.** A high rhodes, piano or bell motif with lots of space, often 1 bar of phrase and 1 bar of rest, sitting over the pads.
+- **Hook.** A high rhodes, piano, pluck or stab motif with lots of space, often 1 bar of phrase and 1 bar of rest, sitting over the pads.
 - **Sidechain** light, 0.25–0.4, or none.
 
 ## Arrangement
 
-At 174 BPM, 160 bars ≈ 3:40. DJ-friendly 32-bar blocks:
+At 174 BPM, 200 bars ≈ 4:36. 32-bar blocks:
 
-- intro, 32 bars: drums only for 16, pads fading in for the next 16, riser into the drop
+- intro, 32 bars: no bass; its own recipe (a filtered break, percussion first, hats and a hook preview ...), with pads or keys only in bars 17–32. The first and last 32 bars follow the set's transition contract (`SKILL.md` step 5): no bass, chords only in their inner halves, and an intro that differs from every other track's.
 - drop 1, 32 bars: bass in, full breaks, the hook in the second 16
 - breakdown, 16–32 bars: drums out or reduced to hats, pads and hook alone, the sub held or gone, a riser at the end
 - drop 2, 32 bars: everything back, a variation (KICK2 push, ride, extra ghosts)
-- outro, 32 bars: bass out, then pads out, drums last
+- outro, 32 bars: bass out, pads or keys only in the first 16, drums thinning last
 
 ## Mix
 
@@ -56,6 +56,6 @@ At 174 BPM, 160 bars ≈ 3:40. DJ-friendly 32-bar blocks:
 
 ## Words
 
-- YouTube descriptor: Liquid Drum & Bass, Atmospheric Drum & Bass, Rolling Drum & Bass
+- YouTube descriptor: 1 Hour Liquid Drum & Bass Mix, Atmospheric Drum & Bass Mix, Rolling Drum & Bass Mix
 - Tags start with: drum and bass, liquid dnb, dnb, 174 bpm
-- Palettes: `ocean`, `ice`, `midnight`
+- Loop palettes that often fit: `night`, `ocean`, `ice`

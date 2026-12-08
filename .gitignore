@@ -9,6 +9,10 @@ __pycache__/
 # Everything the pipeline makes stays local: references, renders, thumbnails.
 tracks/*
 !tracks/.gitkeep
+sets/
+
+# The channel's own branding (logo, banner, video loop): local, not part of the public tool.
+brand/
 
 # Renders of the examples (the track.py scripts are kept).
 examples/*/*.wav

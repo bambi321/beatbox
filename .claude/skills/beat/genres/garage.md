@@ -10,7 +10,7 @@
 | `bands`: sub+bass share | > 0.7: bassline or speed garage (`reese` or `organ` bass, loud and moving). 0.5–0.7: classic 2-step (`deep` or `sub`). < 0.5: vocal-garage style, keys and stabs up front. |
 | `brightness_hz` | < 2000: dark, late-night (rhodes, low cutoffs). > 3000: bright (shakers, open hats, piano). |
 | `percussive_ratio` | > 0.4: drum-led. < 0.25: chords and pads carry it. |
-| `onsets_per_beat` | > 3: shakers, rims and perc fills. < 2: kick, snare, hat. |
+| `onsets_per_beat` | > 3: shakers, congas and clap ghosts. < 2: kick, snare, hat. |
 
 ## Drums
 
@@ -21,7 +21,7 @@ t.drum("snare",  "....x.......x...", bars=..., gain=-2)
 t.drum("clap",   "....x.......x...", bars=..., gain=-5)     # layered with the snare
 t.drum("hat",    "..x...x...x...x.", bars=..., gain=-4, humanize=1)
 t.drum("shaker", "xgxgxgxgxgxgxgxg", bars=..., gain=-12, humanize=1.5)
-t.drum("rim",    "...x.....x....x.", bars=..., gain=-10)
+t.drum("clap",   "...g.....g....g.", bars=..., gain=-6)   # clap ghosts
 ```
 
 Speed garage uses a four-on-the-floor kick with the same swung hats and an off-beat `organ` or `reese` bass.
@@ -34,7 +34,7 @@ Speed garage uses a four-on-the-floor kick with the same swung hats and an off-b
 
 ## Arrangement
 
-intro (16 bars of drums) → groove → break (8–16 bars) → drop → groove 2 → outro (16 bars).
+About 192 bars (5:44 at 134): intro (32) → groove → break (8–16 bars) → drop → groove 2 → outro (32). The first and last 32 bars follow the set's transition contract (`SKILL.md` step 5): no bass, chords only in their inner halves, and an intro that differs from every other track's.
 
 ## Mix
 
@@ -42,6 +42,6 @@ intro (16 bars of drums) → groove → break (8–16 bars) → drop → groove 
 
 ## Words
 
-- YouTube descriptor: UK Garage, 2-Step Garage, Late Night Garage
+- YouTube descriptor: 1 Hour UK Garage Mix, 2-Step Garage Mix, Late Night Garage Mix
 - Tags start with: uk garage, ukg, 2 step
-- Palettes: `sunset`, `dusk`, `neon`
+- Loop palettes that often fit: `sunset`, `original`, `night`
